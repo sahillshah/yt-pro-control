@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "YT Pro Control",
+  "version": "4.0",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["*://*.youtube.com/*"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["storage.js", "rules.js", "engine.js", "content.js"]
+    }
+  ]
+}
