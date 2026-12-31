@@ -39,17 +39,9 @@ const RULES = [
     {
         name: "Close Popups",
         action: () => {
-            let popupBtns = document.querySelectorAll("tp-yt-paper-dialog button, ytd-popup-container button");
-            
-            popupBtns.forEach(btn => {
-                let text = btn.innerText.toLowerCase();
-                if (text.includes("skip") || text.includes("dismiss") || text.includes("no thanks") || text.includes("not interested")) {
-                    btn.click();
-                }
-            });
-
-            document.querySelectorAll(".ytd-popup-container, tp-yt-paper-dialog, [role='dialog']").forEach(el => {
-                el.style.display = 'none';
+            // Only dismiss ad overlays. Site dialogs can contain unrelated user actions.
+            document.querySelectorAll(".ytp-ad-overlay-close-button").forEach(btn => {
+                if (btn.offsetParent !== null && !btn.disabled) btn.click();
             });
         }
     }
